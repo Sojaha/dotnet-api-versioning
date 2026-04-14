@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Versioning.QueryString.Api/Versioning.QueryString.Api.csproj" />
+    <Project Path="src/Versioning.AppHost/Versioning.AppHost.csproj" />
+    <Project Path="src/Versioning.QueryString.Client/Versioning.QueryString.Client.csproj" />
+    <Project Path="src/Versioning.UrlSegment.Client/Versioning.UrlSegment.Client.csproj" />
+    <Project Path="src/Versioning.Gateway/Versioning.Gateway.csproj" />
+    <Project Path="src/Versioning.UrlSegment.Api/Versioning.UrlSegment.Api.csproj" />
+    <Project Path="src/Versioning.Web/Versioning.Web.csproj" />
+  </Folder>
+</Solution>

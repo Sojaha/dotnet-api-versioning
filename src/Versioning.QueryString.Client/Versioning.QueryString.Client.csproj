@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+</PropertyGroup>
+
+  <!--
+    Build-order dependency: Versioning.QueryString.Api must be fully built (including its post-build
+    NSwag chain that generates both specs and client code) before this project compiles.
+    ReferenceOutputAssembly=false  → API DLL is NOT added as a compile reference
+    SkipGetTargetFrameworkProperties=true → suppresses TFM negotiation overhead
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Versioning.QueryString.Api\Versioning.QueryString.Api.csproj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Runtime dependency of the NSwag-generated client code -->
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+
+</Project>

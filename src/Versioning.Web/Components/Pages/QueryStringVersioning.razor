@@ -1,0 +1,187 @@
+@page "/query-string"
+@rendermode InteractiveServer
+@inject Versioning.QueryString.Client.V1.IProductsClient QsV1
+@inject Versioning.QueryString.Client.V2.IProductsClient QsV2
+
+<PageTitle>Query String Versioning</PageTitle>
+
+<h1>Query String Versioning</h1>
+<p class="text-muted">Same URL, version selected via <code>?api-version=N.0</code>.</p>
+
+<div class="row g-4 mt-1">
+
+    <!-- v1 -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                v1 &nbsp;<small class="opacity-75">GET /api/products?api-version=1.0</small>
+            </div>
+            <div class="card-body">
+
+                @if (v1Error is not null)
+                {
+                    <div class="alert alert-danger small">@v1Error</div>
+                }
+                else if (v1Products is null)
+                {
+                    <p class="text-muted">Loading…</p>
+                }
+                else
+                {
+                    <table class="table table-sm table-hover">
+                        <thead class="table-light">
+                            <tr><th>Id</th><th>Name</th><th>Price</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in v1Products)
+                            {
+                                <tr><td>@p.Id</td><td>@p.Name</td><td>@p.Price.ToString("C")</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+                <hr />
+                <h6 class="mb-3">Create — v1</h6>
+
+                <div class="mb-2">
+                    <input class="form-control form-control-sm" placeholder="Name" @bind="v1Form.Name" />
+                </div>
+                <div class="mb-3">
+                    <input class="form-control form-control-sm" type="number" step="0.01" placeholder="Price" @bind="v1Form.Price" />
+                </div>
+                <button class="btn btn-sm btn-primary" @onclick="CreateV1">Create</button>
+
+                @if (v1Created is not null)
+                {
+                    <div class="alert alert-success small mt-2 mb-0 py-2">
+                        ✓ Created #@v1Created.Id — @v1Created.Name (@v1Created.Price.ToString("C"))
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- v2 -->
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                v2 &nbsp;<small class="opacity-75">GET /api/products?api-version=2.0</small>
+            </div>
+            <div class="card-body">
+
+                @if (v2Error is not null)
+                {
+                    <div class="alert alert-danger small">@v2Error</div>
+                }
+                else if (v2Products is null)
+                {
+                    <p class="text-muted">Loading…</p>
+                }
+                else
+                {
+                    <table class="table table-sm table-hover">
+                        <thead class="table-light">
+                            <tr><th>Id</th><th>Name</th><th>Price</th><th>Description</th><th>Category</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var p in v2Products)
+                            {
+                                <tr>
+                                    <td>@p.Id</td><td>@p.Name</td><td>@p.Price.ToString("C")</td>
+                                    <td>@p.Description</td><td>@p.Category</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+
+                <hr />
+                <h6 class="mb-3">Create — v2</h6>
+
+                <div class="mb-2">
+                    <input class="form-control form-control-sm" placeholder="Name" @bind="v2Form.Name" />
+                </div>
+                <div class="mb-2">
+                    <input class="form-control form-control-sm" type="number" step="0.01" placeholder="Price" @bind="v2Form.Price" />
+                </div>
+                <div class="mb-2">
+                    <input class="form-control form-control-sm" placeholder="Description" @bind="v2Form.Description" />
+                </div>
+                <div class="mb-3">
+                    <input class="form-control form-control-sm" placeholder="Category" @bind="v2Form.Category" />
+                </div>
+                <button class="btn btn-sm btn-success" @onclick="CreateV2">Create</button>
+
+                @if (v2Created is not null)
+                {
+                    <div class="alert alert-success small mt-2 mb-0 py-2">
+                        ✓ Created #@v2Created.Id — @v2Created.Name, @v2Created.Description (@v2Created.Category)
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private ICollection<Versioning.QueryString.Client.V1.ProductResponse>? v1Products;
+    private ICollection<Versioning.QueryString.Client.V2.ProductResponse>? v2Products;
+    private Versioning.QueryString.Client.V1.ProductResponse? v1Created;
+    private Versioning.QueryString.Client.V2.ProductResponse? v2Created;
+    private string? v1Error;
+    private string? v2Error;
+
+    private V1FormModel v1Form = new();
+    private V2FormModel v2Form = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var t1 = SafeLoad(() => QsV1.GetAllAsync("1.0", CancellationToken.None), e => v1Error = e);
+        var t2 = SafeLoad(() => QsV2.GetAllAsync("2.0", CancellationToken.None), e => v2Error = e);
+        v1Products = await t1;
+        v2Products = await t2;
+    }
+
+    private async Task CreateV1()
+    {
+        try
+        {
+            var request = new Versioning.QueryString.Client.V1.CreateProductRequest { Name = v1Form.Name, Price = v1Form.Price };
+            v1Created = await QsV1.CreateAsync("1.0", request);
+            v1Form = new();
+        }
+        catch (Exception ex) { v1Error = ex.Message; }
+    }
+
+    private async Task CreateV2()
+    {
+        try
+        {
+            var request = new Versioning.QueryString.Client.V2.CreateProductRequest { Name = v2Form.Name, Price = v2Form.Price, Description = v2Form.Description, Category = v2Form.Category };
+            v2Created = await QsV2.CreateAsync("2.0", request);
+            v2Form = new();
+        }
+        catch (Exception ex) { v2Error = ex.Message; }
+    }
+
+    private static async Task<T?> SafeLoad<T>(Func<Task<T>> load, Action<string> onError) where T : class
+    {
+        try { return await load(); }
+        catch (Exception ex) { onError(ex.Message); return null; }
+    }
+
+    private sealed class V1FormModel
+    {
+        public string Name { get; set; } = "";
+        public decimal Price { get; set; }
+    }
+
+    private sealed class V2FormModel
+    {
+        public string Name { get; set; } = "";
+        public decimal Price { get; set; }
+        public string Description { get; set; } = "";
+        public string Category { get; set; } = "";
+    }
+}

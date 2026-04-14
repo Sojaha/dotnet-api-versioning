@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+</PropertyGroup>
+
+  <!--
+    Build-order dependency: Versioning.UrlSegment.Api must be fully built (including its post-build
+    NSwag chain that generates both specs and client code) before this project compiles.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Versioning.UrlSegment.Api\Versioning.UrlSegment.Api.csproj"
+                      ReferenceOutputAssembly="false"
+                      SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

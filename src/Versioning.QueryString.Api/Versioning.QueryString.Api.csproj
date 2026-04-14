@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Mvc" Version="8.1.0" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="8.1.0" />
+    <PackageReference Include="NSwag.AspNetCore" Version="14.6.3" />
+    <PackageReference Include="NSwag.MSBuild" Version="14.6.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    Post-build pipeline (runs after compile, in sequence):
+      1. NSwag_GenerateOpenApiV1  → openapi-v1.json
+      2. NSwag_GenerateOpenApiV2  → openapi-v2.json
+      3. NSwag_GenerateClientV1   → ../Versioning.QueryString.Client/Generated/ProductsClientV1.cs
+      4. NSwag_GenerateClientV2   → ../Versioning.QueryString.Client/Generated/ProductsClientV2.cs
+
+    All generation is chained from this project so it runs in a guaranteed order.
+    The nswag-client-*.json configs live in Versioning.QueryString.Client/ (ownership is clear),
+    but are executed here so the specs exist before the client configs read them.
+    NoBuild=true: project is already compiled at this point.
+  -->
+  <Target Name="NSwag_GenerateOpenApiV1" AfterTargets="Build">
+    <Exec Command="$(NSwagExe_Net90) run nswag-v1.json /variables:Configuration=$(Configuration)"
+          WorkingDirectory="$(MSBuildProjectDirectory)\..\Versioning.QueryString.Client" />
+  </Target>
+
+  <Target Name="NSwag_GenerateOpenApiV2" AfterTargets="NSwag_GenerateOpenApiV1">
+    <Exec Command="$(NSwagExe_Net90) run nswag-v2.json /variables:Configuration=$(Configuration)"
+          WorkingDirectory="$(MSBuildProjectDirectory)\..\Versioning.QueryString.Client" />
+  </Target>
+
+  <Target Name="NSwag_GenerateClientV1" AfterTargets="NSwag_GenerateOpenApiV2">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\..\Versioning.QueryString.Client\Generated" />
+    <Exec Command="$(NSwagExe_Net90) run nswag-client-v1.json /variables:Configuration=$(Configuration)"
+          WorkingDirectory="$(MSBuildProjectDirectory)\..\Versioning.QueryString.Client" />
+  </Target>
+
+  <Target Name="NSwag_GenerateClientV2" AfterTargets="NSwag_GenerateClientV1">
+    <Exec Command="$(NSwagExe_Net90) run nswag-client-v2.json /variables:Configuration=$(Configuration)"
+          WorkingDirectory="$(MSBuildProjectDirectory)\..\Versioning.QueryString.Client" />
+  </Target>
+
+</Project>

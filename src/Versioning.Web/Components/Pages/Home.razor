@@ -1,0 +1,44 @@
+@page "/"
+
+<PageTitle>API Versioning Demo</PageTitle>
+
+<h1>API Versioning Demo</h1>
+<p class="lead text-muted">Two strategies, one codebase — explore how ASP.NET Core handles API versioning.</p>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-6">
+        <div class="card h-100 border-primary">
+            <div class="card-header bg-primary text-white">Query String Versioning</div>
+            <div class="card-body">
+                <p>Version passed as a query parameter on a single URL:</p>
+                <pre class="bg-light p-2 rounded small">GET /api/products?api-version=1.0
+POST /api/products?api-version=2.0</pre>
+                <p class="small text-muted mt-2">
+                    v1 returns <code>Id, Name, Price</code>.<br />
+                    v2 adds <code>Description, Category</code>.
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="query-string" class="btn btn-primary btn-sm">Explore →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100 border-success">
+            <div class="card-header bg-success text-white">URL Segment Versioning</div>
+            <div class="card-body">
+                <p>Version embedded in the URL path:</p>
+                <pre class="bg-light p-2 rounded small">GET /api/v1/products
+POST /api/v2/products</pre>
+                <p class="small text-muted mt-2">
+                    v1 returns <code>Id, Name, Price</code>.<br />
+                    v2 adds <code>Description, Category</code>.
+                </p>
+            </div>
+            <div class="card-footer">
+                <a href="url-segment" class="btn btn-success btn-sm">Explore →</a>
+            </div>
+        </div>
+    </div>
+</div>
