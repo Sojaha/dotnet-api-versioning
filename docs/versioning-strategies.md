@@ -75,3 +75,10 @@ Each controller declares `[ApiExplorerSettings(GroupName = "v1")]` or `"v2"`. Th
 [Route("api/v{version:apiVersion}/products")]
 public sealed class ProductsController : ControllerBase { ... }
 ```
+
+## References
+
+- [dotnet/aspnet-api-versioning](https://github.com/dotnet/aspnet-api-versioning)
+- [New services quick start](https://github.com/dotnet/aspnet-api-versioning/wiki/New-Services-Quick-Start)
+- [Supported version formats](https://github.com/dotnet/aspnet-api-versioning/wiki/Version-Format)
+- [ApiExplorerSettings and OpenAPI integration](https://github.com/dotnet/aspnet-api-versioning/wiki/OData-Versioned-API-Explorer)

@@ -36,3 +36,11 @@ Upstream addresses use the `https+http://` scheme with Aspire service names:
 ```
 
 Aspire injects `services__versioning-*__http__0` environment variables into the gateway process at runtime. `Microsoft.Extensions.ServiceDiscovery.Yarp` resolves them transparently.
+
+## References
+
+- [YARP documentation](https://microsoft.github.io/reverse-proxy/)
+- [YARP — Route and cluster configuration](https://microsoft.github.io/reverse-proxy/articles/config-files.html)
+- [YARP — Path and header transforms](https://microsoft.github.io/reverse-proxy/articles/transforms.html)
+- [Scalar / Swagger UI — OpenAPI document aggregation](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi)
+- [Microsoft.Extensions.ServiceDiscovery.Yarp](https://learn.microsoft.com/en-us/dotnet/aspire/service-discovery/overview#use-service-discovery-with-yarp)

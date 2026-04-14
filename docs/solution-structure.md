@@ -2,7 +2,19 @@
 
 ```
 versioning/
-├── docs/                               ← this documentation
+├── README.md                           ← project entry point
+├── docs/
+│   ├── adr/                            ← architecture decision records
+│   │   ├── 0001-versioning-strategies.md
+│   │   ├── 0002-nswag-client-generation.md
+│   │   ├── 0003-yarp-gateway.md
+│   │   └── 0004-aspire-orchestration.md
+│   ├── solution-structure.md
+│   ├── versioning-strategies.md
+│   ├── gateway.md
+│   ├── generated-clients.md
+│   ├── blazor-ui.md
+│   └── running-locally.md
 └── src/
     ├── Versioning.QueryString.Api/     ← ASP.NET Core Web API — query string strategy
     ├── Versioning.UrlSegment.Api/      ← ASP.NET Core Web API — URL segment strategy

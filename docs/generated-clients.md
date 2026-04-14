@@ -13,12 +13,12 @@ Each API has a dedicated client project that owns all artifacts related to consu
 
 The generation chain runs entirely through MSBuild post-build targets on the API project, guaranteeing correct ordering:
 
-```
-API build
-  └─ NSwag_GenerateOpenApiV1   → Client/openapi-v1.json
-       └─ NSwag_GenerateOpenApiV2   → Client/openapi-v2.json
-            └─ NSwag_GenerateClientV1   → Client/Generated/ProductsClientV1.cs
-                 └─ NSwag_GenerateClientV2   → Client/Generated/ProductsClientV2.cs
+```mermaid
+flowchart LR
+    Build["API build"] --> S1["NSwag_GenerateOpenApiV1\n→ openapi-v1.json"]
+    Build --> S2["NSwag_GenerateOpenApiV2\n→ openapi-v2.json"]
+    S1 --> C1["NSwag_GenerateClientV1\n→ Generated/ProductsClientV1.cs"]
+    S2 --> C2["NSwag_GenerateClientV2\n→ Generated/ProductsClientV2.cs"]
 ```
 
 `noBuild: true` in the spec generation configs prevents NSwag from rebuilding the API project it already built.
@@ -72,3 +72,11 @@ builder.Services.AddScoped<UrlV1.IProductsClient>(sp =>
 ```
 
 `baseUrl` is `""` — the `HttpClient.BaseAddress` set on the named `"gateway"` client is the sole authority for the host.
+
+## References
+
+- [RicoSuter/NSwag](https://github.com/RicoSuter/NSwag)
+- [Get started with NSwag — MS Docs](https://learn.microsoft.com/en-us/aspnet/core/tutorials/getting-started-with-nswag)
+- [NSwag — aspNetCoreToOpenApi](https://github.com/RicoSuter/NSwag/wiki/AspNetCoreToOpenApiCommand)
+- [NSwag — openApiToCSharpClient](https://github.com/RicoSuter/NSwag/wiki/CSharpClientGenerator)
+- [MSBuild Inputs/Outputs for incremental builds](https://learn.microsoft.com/en-us/visualstudio/msbuild/how-to-build-incrementally)

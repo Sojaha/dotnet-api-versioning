@@ -1,4 +1,11 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="global.json" />
+    <File Path="Directory.Packages.props" />
+    <File Path="src/Directory.Build.targets" />
+    <File Path=".gitignore" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Versioning.QueryString.Api/Versioning.QueryString.Api.csproj" />
     <Project Path="src/Versioning.AppHost/Versioning.AppHost.csproj" />

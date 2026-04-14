@@ -14,14 +14,20 @@
 
 All HTTP traffic goes through the gateway. The Web project has no direct reference to either API project — only to the two Client projects.
 
-```
-Versioning.Web
-  ├── Versioning.QueryString.Client  (compile reference)
-  └── Versioning.UrlSegment.Client   (compile reference)
-        ↓ at runtime
-  Versioning.Gateway  (https+http://versioning-gateway)
-        ↓
-  Versioning.QueryString.Api  /  Versioning.UrlSegment.Api
+```mermaid
+graph LR
+    Web["Versioning.Web"]
+    QsClient["QueryString.Client\n(compile ref)"]
+    UrlClient["UrlSegment.Client\n(compile ref)"]
+    Gateway["Versioning.Gateway\nhttps+http://versioning-gateway"]
+    QsApi["QueryString.Api"]
+    UrlApi["UrlSegment.Api"]
+
+    Web -->|uses| QsClient
+    Web -->|uses| UrlClient
+    Web -->|HTTP at runtime| Gateway
+    Gateway --> QsApi
+    Gateway --> UrlApi
 ```
 
 ## Injected Clients
@@ -39,3 +45,9 @@ The create form adapts per version:
 
 - **V1** — `Name`, `Price`
 - **V2** — `Name`, `Price`, `Description`, `Category`
+
+## References
+
+- [ASP.NET Core Blazor — MS Docs](https://learn.microsoft.com/en-us/aspnet/core/blazor/)
+- [Blazor Server — Interactive render modes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes)
+- [Dependency injection in Blazor](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/dependency-injection)

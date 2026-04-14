@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- .NET 9 SDK
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) — version 10.0.201 or later (pinned via `global.json`)
 
 ## First Build
 
@@ -52,3 +52,8 @@ dotnet run --project src/Versioning.QueryString.Api/Versioning.QueryString.Api.c
 dotnet run --project src/Versioning.UrlSegment.Api/Versioning.UrlSegment.Api.csproj
 # GET http://localhost:5XXX/api/v1/products
 ```
+
+## References
+
+- [.NET Aspire — Run the app locally](https://learn.microsoft.com/en-us/dotnet/aspire/get-started/build-your-first-aspire-app)
+- [.NET 10 SDK download](https://dotnet.microsoft.com/download/dotnet/10.0)
